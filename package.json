@@ -1,0 +1,123 @@
+{
+  "name": "atomic-bomb-vscode",
+  "displayName": "Atomic Bomb",
+  "description": "Generate Atomic Bomb components, modules, domains, and supporting files from VS Code.",
+  "version": "0.2.0",
+  "publisher": "renekrewinkel",
+  "license": "GPL-1.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ReneKrewinkel/atomic-boom.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "atomic design",
+    "react",
+    "scaffolding",
+    "components"
+  ],
+  "activationEvents": [
+    "workspaceContains:package.json",
+    "onCommand:atomicBomb.createArtifact",
+    "onCommand:atomicBomb.configurePlatform",
+    "onCommand:atomicBomb.updateSkills",
+    "onCommand:atomicBomb.removeArtifact",
+    "onCommand:atomicBomb.clean",
+    "onCommand:atomicBomb.exportStructure",
+    "onCommand:atomicBomb.importStructure",
+    "onCommand:atomicBomb.checkSetup"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "atomicBomb.createArtifact",
+        "title": "Create Artifact",
+        "category": "Atomic Bomb",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "atomicBomb.configurePlatform",
+        "title": "Configure Platform",
+        "category": "Atomic Bomb"
+      },
+      {
+        "command": "atomicBomb.updateSkills",
+        "title": "Update Skills",
+        "category": "Atomic Bomb"
+      },
+      {
+        "command": "atomicBomb.removeArtifact",
+        "title": "Remove Generated Artifact",
+        "category": "Atomic Bomb"
+      },
+      {
+        "command": "atomicBomb.clean",
+        "title": "Clean Unused Artifacts",
+        "category": "Atomic Bomb"
+      },
+      {
+        "command": "atomicBomb.exportStructure",
+        "title": "Export Structure",
+        "category": "Atomic Bomb"
+      },
+      {
+        "command": "atomicBomb.importStructure",
+        "title": "Import Structure",
+        "category": "Atomic Bomb"
+      },
+      {
+        "command": "atomicBomb.checkSetup",
+        "title": "Check Setup",
+        "category": "Atomic Bomb"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "atomicBomb.createArtifact",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation@20"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Atomic Bomb",
+      "properties": {
+        "atomicBomb.executablePath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the Atomic Bomb executable. When empty, the extension uses the workspace-local binary and then falls back to atomic-bomb on PATH."
+        },
+        "atomicBomb.revealOutput": {
+          "type": "boolean",
+          "default": true,
+          "description": "Reveal the Atomic Bomb output channel when a command starts."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "check": "tsc --noEmit",
+    "package": "npm run check && npm run test && npm run build && vsce package",
+    "test": "npm run build:test && node --test dist-test/*.test.js",
+    "build:test": "tsc -p tsconfig.test.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "2.32.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  },
+  "overrides": {
+    "@azure/identity": "4.5.0",
+    "cheerio": "1.0.0-rc.12"
+  }
+}

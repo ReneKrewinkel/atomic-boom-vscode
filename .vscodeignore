@@ -1,0 +1,8 @@
+.vscode/**
+.gitignore
+dist-test/**
+node_modules/**
+src/**
+*.mjs
+tsconfig*.json
+package-lock.json
